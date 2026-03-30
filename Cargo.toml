@@ -1,0 +1,8 @@
+[package]
+name = "disksizescan"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+jwalk = "0.8"
+clap = { version = "4", features = ["derive"] }
