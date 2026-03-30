@@ -1,4 +1,5 @@
 mod formatter;
+mod scanner;
 
 fn main() {
     println!("Hello, world!");
