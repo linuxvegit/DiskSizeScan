@@ -11,8 +11,9 @@ pub fn scan(path: &Path, include_hidden: bool) -> ScanResult {
 
     let walker = jwalk::WalkDir::new(path)
         .skip_hidden(false) // we handle hidden filtering ourselves
-        .process_read_dir(move |_depth, _path, _state, children| {
-            if !include_hidden {
+        .process_read_dir(move |depth, _path, _state, children| {
+            // depth is None for the root entry itself — never filter the scan root.
+            if !include_hidden && depth.is_some() {
                 children.retain(|entry_result| {
                     entry_result
                         .as_ref()
